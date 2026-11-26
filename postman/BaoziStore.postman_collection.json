@@ -1,0 +1,143 @@
+{
+  "info": {
+    "name": "Baozi Store API",
+    "description": "Testes dos endpoints da atividade",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Fluxo completo (execute na ordem)",
+      "item": [
+        {
+          "name": "POST - Criar cliente",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8080/clientes",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Leonardo Inacio 4562068\",\n  \"clienteDesde\": \"2026-11-11\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET - Listar clientes",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/clientes"
+          }
+        },
+        {
+          "name": "GET - Cliente por ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/clientes/1"
+          }
+        },
+        {
+          "name": "POST - Criar produto",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8080/produtos",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Baozi Tradicional\",\n  \"preco\": 8.5,\n  \"estoque\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET - Listar produtos",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/produtos"
+          }
+        },
+        {
+          "name": "GET - Produto por ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/produtos/1"
+          }
+        },
+        {
+          "name": "POST - Criar pedido",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8080/pedidos",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clienteId\": 1,\n  \"produtoId\": 1,\n  \"quantidade\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET - Listar pedidos",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/pedidos"
+          }
+        },
+        {
+          "name": "GET - Pedido por ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/pedidos/1"
+          }
+        },
+        {
+          "name": "DELETE - Excluir cliente",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8080/clientes/1"
+          }
+        },
+        {
+          "name": "DELETE - Excluir produto",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8080/produtos/1"
+          }
+        },
+        {
+          "name": "DELETE - Excluir pedido",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8080/pedidos/1"
+          }
+        }
+      ]
+    }
+  ]
+}

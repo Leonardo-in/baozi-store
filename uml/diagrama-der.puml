@@ -1,0 +1,35 @@
+
+@startuml
+
+title DER - Baozi Store
+
+hide circle
+skinparam linetype ortho
+
+entity "CLIENTES" as clientes {
+  * id : BIGINT <<PK>>
+  --
+  nome : VARCHAR(255)
+  cliente_desde : DATE
+}
+
+entity "PRODUTOS" as produtos {
+  * id : BIGINT <<PK>>
+  --
+  nome : VARCHAR(255)
+  preco : DECIMAL(10,2)
+  estoque : BOOLEAN
+}
+
+entity "PEDIDOS" as pedidos {
+  * id : BIGINT <<PK>>
+  --
+  cliente_id : BIGINT <<FK>>
+  produto_id : BIGINT <<FK>>
+  quantidade : INT
+}
+
+clientes ||--o{ pedidos : realiza
+produtos ||--o{ pedidos : pertence
+
+@enduml
